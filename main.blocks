@@ -1,0 +1,179 @@
+<xml xmlns="https://developers.google.com/blockly/xml"><variables><variable id="6],sqw{8|bWlJE~%=RGw">プレイヤー</variable><variable id="`/uqdU%)OzJ0|4nmtx,#">カウンター</variable><variable id="f_5/L/;FPGQe%lTWoP5J">配列</variable><variable id="#9Ar{l3zp%[t]9`N4Z.z">タイル座標</variable><variable id="V@e@2i%T(}~)L]XETY5Q">敵</variable><variable id="{lA25I7%]V9hT`5.L)wi">mySprite</variable><variable id="StaJ#Sx@?n2RzZ4#1S6O">プレイヤーの列</variable><variable id="0!n=^in%|1;r*c}74z~p">プレイヤーの位置</variable><variable id=",=wuw,Eq)d8)a./z$:y$">プレイヤーの行</variable><variable id="SLqwtq$bH#3ZszY7L:7c">location</variable><variable id="MMLe)9h,]cZW1:i2hxz5">探索用タイル座標</variable><variable id="TY(~}SOusF)Y+X*.w60)">myLocation</variable><variable type="KIND_SpriteKind" id=".=?[J4L9^PSdg!vgwz%f">Player</variable><variable type="KIND_SpriteKind" id="qi}.fY(+{]^gW}OYv!*1">Projectile</variable><variable type="KIND_SpriteKind" id="[(hr2@ge_|EadnGe1xdI">Food</variable><variable type="KIND_SpriteKind" id="g(erqovoAJ1Co`~xJ8VF">Enemy</variable></variables><block type="pxt-on-start" id=";go7YHDZX,2X[2E+PoQG" x="20" y="20"><statement name="HANDLER"><block type="function_call" id="NegYuiX-+Ad1dXW#{LuK"><mutation name="タイルマップ初期化" functionid="bA(2ur/C:6h1A8DRHPAT"></mutation><next><block type="function_call" id="/ev0Pln_-,Td%#/C:tkw"><mutation name="プレイヤー初期化" functionid="$7Ur?-IenO*$6Z.wj/qq"></mutation><next><block type="function_call" id="Bs`#jt0:HJN`NJNJE)$0"><mutation name="スポーン用タイルの設置" functionid="uBQst{byJMuK9f/9.TW`"></mutation></block></next></block></next></block></statement></block><block type="gameupdate" id="},XhpP`Mv~y`d[G~?[~x" x="345" y="20"><statement name="HANDLER"><block type="variables_set" id="rjLONHJk=J8(z*H,,`xd"><field name="VAR" id="0!n=^in%|1;r*c}74z~p">プレイヤーの位置</field><value name="VALUE"><shadow type="math_number" id="B.v.bst}$fGYzc%~#;9c"><field name="NUM">0</field></shadow><block type="tiles_location_of_sprite" id="w-Go.$vbo%yCnBaKjof,"><value name="this"><block type="variables_get" id="Om0[iMo2Tj-Lxz{6od[p"><field name="VAR" id="6],sqw{8|bWlJE~%=RGw">プレイヤー</field></block></value></block></value><next><block type="variables_set" id="ioMItB2G(=%(*ZVdcfJW"><field name="VAR" id=",=wuw,Eq)d8)a./z$:y$">プレイヤーの行</field><value name="VALUE"><shadow type="math_number" id="(;isS{xv|;q4-p_:Pxq."><field name="NUM">0</field></shadow><block type="tiles.Location_blockCombine_get" id="G83:JM4K0KH7MCGn/lmm"><field name="property">tiles.Location.row</field><value name="location"><block type="variables_get" id="0KCt1A_lL#we@`a*SMv]"><field name="VAR" id="0!n=^in%|1;r*c}74z~p">プレイヤーの位置</field></block></value></block></value><next><block type="variables_set" id="p85|1fD#41$~4!t_!MgT"><field name="VAR" id="StaJ#Sx@?n2RzZ4#1S6O">プレイヤーの列</field><value name="VALUE"><shadow type="math_number" id="jSwC=]Hozua8Slkp~2R~"><field name="NUM">0</field></shadow><block type="tiles.Location_blockCombine_get" id="yD*0d-^/^A}K0-9J7oCZ"><field name="property">tiles.Location.column</field><value name="location"><block type="variables_get" id="PX!v%:SoduSHFw)_}{D)"><field name="VAR" id="0!n=^in%|1;r*c}74z~p">プレイヤーの位置</field></block></value></block></value><next><block type="variables_set" id="g725I_bLf%*$jur(XYjA"><field name="VAR" id="MMLe)9h,]cZW1:i2hxz5">探索用タイル座標</field><value name="VALUE"><shadow type="math_number" id="8[N^pXGT]:Yl^3~]`j]M"><field name="NUM">0</field></shadow><block type="mapgettile" id="%KmG?9[dYN%!IgG0h=Nr"><value name="row"><shadow type="math_number" id="fxVO:xyZOFh3;MpjDsf/"><field name="NUM">0</field></shadow><block type="variables_get" id="F5%]{]srFk#H+Rtr+)%1"><field name="VAR" id=",=wuw,Eq)d8)a./z$:y$">プレイヤーの行</field></block></value><value name="col"><shadow type="math_number" id="-(8uQ)?8G!Wu!I2PK*R7"><field name="NUM">0</field></shadow><block type="math_arithmetic" id=")wMxZNF0RFNeGsnUb?!;"><field name="OP">ADD</field><value name="A"><shadow type="math_number" id="E.(o/Q9Zle0x:+^RvXal"><field name="NUM">0</field></shadow><block type="variables_get" id="ww92vyeDg9oBYf2`W@A="><field name="VAR" id="StaJ#Sx@?n2RzZ4#1S6O">プレイヤーの列</field></block></value><value name="B"><shadow type="math_number" id="yj2zY.PtEci4Z`DUsAHZ"><field name="NUM">4</field></shadow></value></block></value></block></value><next><block type="controls_if" id="soXh|Wl[_0I33*B3woXN"><value name="IF0"><shadow type="logic_boolean" id="F)sCo!g)mXKDPPQZLVMp"><field name="BOOL">TRUE</field></shadow><block type="maplocationistile" id="a9*jahfHw1UE9%s^f%,n"><value name="location"><shadow type="mapgettile" id="?`EYf^,AUprh`|};_ncI"><value name="row"><shadow type="math_number" id="N%B|MSN{{r7`=dS66vQi"><field name="NUM">0</field></shadow></value><value name="col"><shadow type="math_number" id="j+]V:uq2JHbpl6j%.JY)"><field name="NUM">0</field></shadow></value></shadow><block type="variables_get" id="~}kev9q.$I_yX0LLN4^5"><field name="VAR" id="MMLe)9h,]cZW1:i2hxz5">探索用タイル座標</field></block></value><value name="tile"><shadow type="tileset_tile_picker" id="h1YfvogDGw}mW,M$#:/T"><field name="tile">sprites.jewels.jewel3</field></shadow></value></block></value><statement name="DO0"><block type="function_call" id="oD`Al4A2ezVaT$Wdi%J3"><mutation name="敵スプライトのスポーン" functionid="%a#W4B#@,?%?LDB]UF|Q"><arg name="タイル座標" id="G?j{A{#y@wrLH`A8HQrG" type="tiles.Location"></arg></mutation><value name="G?j{A{#y@wrLH`A8HQrG"><block type="variables_get" id=".nt;7ewsLana1PE^h76q"><field name="VAR" id="MMLe)9h,]cZW1:i2hxz5">探索用タイル座標</field></block></value></block></statement></block></next></block></next></block></next></block></next></block></statement></block><block type="keyonevent" id="1K{BKfT9q.{G#?xYK]fC" x="1374" y="20"><field name="button">controller.right</field><field name="event">ControllerButtonEvent.Pressed</field><statement name="HANDLER"><block type="run_image_animation" id="=PNEbEFqa1)Gn44sK3x;"><value name="sprite"><block type="variables_get" id="jIDF7Kd)EkzGE/][QSSM"><field name="VAR" id="6],sqw{8|bWlJE~%=RGw">プレイヤー</field></block></value><value name="frames"><shadow type="animation_editor" id="TI0HDt|,U}+VwFIIobys"><field name="frames">[img`
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e 4 d d d d f . . . 
+. . . . f f e e 4 4 4 e f . . . 
+. . . . . 4 d d e 2 2 2 f . . . 
+. . . . . e d d e 2 2 2 f . . . 
+. . . . . f e e f 4 5 5 f . . . 
+. . . . . . f f f f f f . . . . 
+. . . . . . . f f f . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e e e d d d f . . . 
+. . . . . f 4 d d e 4 e f . . . 
+. . . . . f e d d e 2 2 f . . . 
+. . . . f f f e e f 5 5 f f . . 
+. . . . f f f f f f f f f f . . 
+. . . . . f f . . . f f f . . . 
+`,img`
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e 4 d d d d f . . . 
+. . . . f f e e 4 4 4 e f . . . 
+. . . . . 4 d d e 2 2 2 f . . . 
+. . . . . e d d e 2 2 2 f . . . 
+. . . . . f e e f 4 5 5 f . . . 
+. . . . . . f f f f f f . . . . 
+. . . . . . . f f f . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e 4 d d d d f . . . 
+. . . . 4 d d e 4 4 4 e f . . . 
+. . . . e d d e 2 2 2 2 f . . . 
+. . . . f e e f 4 4 5 5 f f . . 
+. . . . f f f f f f f f f f . . 
+. . . . . f f . . . f f f . . . 
+`]</field><data>{"commentRefs":[],"fieldData":{"frames":null}}</data></shadow></value><value name="frameInterval"><shadow type="timePicker" id="eA8[v=WD)l!a9}+{$q@A"><field name="ms">500</field></shadow></value><value name="loop"><shadow type="toggleOnOff" id="Ny(.f!s|Sr%q]V(JG(]i"><field name="on">true</field></shadow></value></block></statement></block><block type="keyonevent" id="7D:6JMz%*mZvTvS,MI~Z" x="1775" y="20"><field name="button">controller.right</field><field name="event">ControllerButtonEvent.Repeated</field><statement name="HANDLER"><block type="Sprite_blockCombine_change" id="4nMT1|%!nIv7)q+C9dWU"><field name="property">Sprite.x@set</field><value name="mySprite"><block type="variables_get" id="kj_XKM+nMS=]9S(wsd}v"><field name="VAR" id="6],sqw{8|bWlJE~%=RGw">プレイヤー</field></block></value><value name="value"><shadow type="math_number" id="dNivGu)m]}du7~{^EO[b"><field name="NUM">1</field></shadow></value></block></statement></block><block type="keyonevent" id="1i$3gJ#QSCfCvilj-%+?" x="20" y="523"><field name="button">controller.left</field><field name="event">ControllerButtonEvent.Pressed</field><statement name="HANDLER"><block type="run_image_animation" id="sk6D;:xOmvTRyd;:3uf!"><value name="sprite"><block type="variables_get" id="|gW0%avrWf5GaHGV9.]3"><field name="VAR" id="6],sqw{8|bWlJE~%=RGw">プレイヤー</field></block></value><value name="frames"><shadow type="animation_editor" id="BK:y}t+AXQz1pOc;wT){"><field name="frames">[img`
+. . . . f f f f f f . . . . . . 
+. . . f 2 f e e e e f f . . . . 
+. . f 2 2 2 f e e e e f f . . . 
+. . f e e e e f f e e e f . . . 
+. f e 2 2 2 2 e e f f f f . . . 
+. f 2 e f f f f 2 2 2 e f . . . 
+. f f f e e e f f f f f f f . . 
+. f e e 4 4 f b e 4 4 e f f . . 
+. . f e d d f 1 4 d 4 e e f . . 
+. . . f d d d d 4 e e e f . . . 
+. . . f e 4 4 4 e e f f . . . . 
+. . . f 2 2 2 e d d 4 . . . . . 
+. . . f 2 2 2 e d d e . . . . . 
+. . . f 5 5 4 f e e f . . . . . 
+. . . . f f f f f f . . . . . . 
+. . . . . . f f f . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . f f f f f f . . . . . . 
+. . . f 2 f e e e e f f . . . . 
+. . f 2 2 2 f e e e e f f . . . 
+. . f e e e e f f e e e f . . . 
+. f e 2 2 2 2 e e f f f f . . . 
+. f 2 e f f f f 2 2 2 e f . . . 
+. f f f e e e f f f f f f f . . 
+. f e e 4 4 f b e 4 4 e f f . . 
+. . f e d d f 1 4 d 4 e e f . . 
+. . . f d d d e e e e e f . . . 
+. . . f e 4 e d d 4 f . . . . . 
+. . . f 2 2 e d d e f . . . . . 
+. . f f 5 5 f e e f f f . . . . 
+. . f f f f f f f f f f . . . . 
+. . . f f f . . . f f . . . . . 
+`,img`
+. . . . f f f f f f . . . . . . 
+. . . f 2 f e e e e f f . . . . 
+. . f 2 2 2 f e e e e f f . . . 
+. . f e e e e f f e e e f . . . 
+. f e 2 2 2 2 e e f f f f . . . 
+. f 2 e f f f f 2 2 2 e f . . . 
+. f f f e e e f f f f f f f . . 
+. f e e 4 4 f b e 4 4 e f f . . 
+. . f e d d f 1 4 d 4 e e f . . 
+. . . f d d d d 4 e e e f . . . 
+. . . f e 4 4 4 e e f f . . . . 
+. . . f 2 2 2 e d d 4 . . . . . 
+. . . f 2 2 2 e d d e . . . . . 
+. . . f 5 5 4 f e e f . . . . . 
+. . . . f f f f f f . . . . . . 
+. . . . . . f f f . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . f f f f f f . . . . . . 
+. . . f 2 f e e e e f f . . . . 
+. . f 2 2 2 f e e e e f f . . . 
+. . f e e e e f f e e e f . . . 
+. f e 2 2 2 2 e e f f f f . . . 
+. f 2 e f f f f 2 2 2 e f . . . 
+. f f f e e e f f f f f f f . . 
+. f e e 4 4 f b e 4 4 e f f . . 
+. . f e d d f 1 4 d 4 e e f . . 
+. . . f d d d d 4 e e e f . . . 
+. . . f e 4 4 4 e d d 4 . . . . 
+. . . f 2 2 2 2 e d d e . . . . 
+. . f f 5 5 4 4 f e e f . . . . 
+. . f f f f f f f f f f . . . . 
+. . . f f f . . . f f . . . . . 
+`]</field><data>{"commentRefs":[],"fieldData":{"frames":null}}</data></shadow></value><value name="frameInterval"><shadow type="timePicker" id="Eg}Ir[!!1zrkCQpeYCyu"><field name="ms">500</field></shadow></value><value name="loop"><shadow type="toggleOnOff" id="9%y:C.b}r(3*CG?i5qZ;"><field name="on">true</field></shadow></value></block></statement></block><block type="keyonevent" id="BWe$O(:ngPxU@P-$*f-p" x="421" y="523"><field name="button">controller.left</field><field name="event">ControllerButtonEvent.Repeated</field><statement name="HANDLER"><block type="Sprite_blockCombine_change" id="^fqN,#,y`)MCue4m.+`U"><field name="property">Sprite.x@set</field><value name="mySprite"><block type="variables_get" id="0IoTyirf1zdlAC*Yr284"><field name="VAR" id="6],sqw{8|bWlJE~%=RGw">プレイヤー</field></block></value><value name="value"><shadow type="math_number" id=",e5shVh0D@*+h=U9zfLg"><field name="NUM">-1</field></shadow></value></block></statement></block><block type="function_definition" id="mvv*g)_-tWg_9qqc]`!!" x="901" y="523"><mutation name="プレイヤー初期化" functionid="$7Ur?-IenO*$6Z.wj/qq"></mutation><field name="function_name">プレイヤー初期化</field><statement name="STACK"><block type="variables_set" id="WHm1d%*7xub[=#8]uu8h"><field name="VAR" id="6],sqw{8|bWlJE~%=RGw">プレイヤー</field><value name="VALUE"><shadow type="math_number" id="sCv!CB6w.sC?T@sX`!%["><field name="NUM">0</field></shadow><block type="spritescreate" id="!SIQi*ez,5_[t.e9}6_v"><value name="kind"><shadow type="spritekind" id=".*.4R2l)2,a_Y]=my}@-"><field name="MEMBER">Player</field></shadow></value><value name="img"><shadow type="screen_image_picker" id="f?T-lN6q{`0{Aqq*}=zC"><field name="img">img`
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e 4 d d d d f . . . 
+. . . . f f e e 4 4 4 e f . . . 
+. . . . . 4 d d e 2 2 2 f . . . 
+. . . . . e d d e 2 2 2 f . . . 
+. . . . . f e e f 4 5 5 f . . . 
+. . . . . . f f f f f f . . . . 
+. . . . . . . f f f . . . . . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value></block></value><next><block type="Sprite_blockCombine_set" id="}-SrKl;!R|J17)TDB-p;"><field name="property">Sprite.ay@set</field><value name="mySprite"><block type="variables_get" id="w.Ol^fTFXw/HyKVR_+Fy"><field name="VAR" id="6],sqw{8|bWlJE~%=RGw">プレイヤー</field></block></value><value name="value"><shadow type="math_number" id="8w[O!K)ty/5kWk,StCi6"><field name="NUM">10</field></shadow></value><next><block type="mapplaceontile" id="9Kl?3kn-_6S?AJ1;2ZIm"><value name="sprite"><block type="variables_get" id="~q5RMhAx|F~CsSaH}#_P"><field name="VAR" id="6],sqw{8|bWlJE~%=RGw">プレイヤー</field></block></value><value name="loc"><shadow type="mapgettile" id=".J8SR=@{LFor^u_(YY-)"><value name="row"><shadow type="math_number" id="3LHu3aAn10Xa4iKKn-28"><field name="NUM">6</field></shadow></value><value name="col"><shadow type="math_number" id="h.Txk%2YX[;?d(i:w%R]"><field name="NUM">0</field></shadow></value></shadow></value><next><block type="camerafollow" id="pPYxszr(6?s)OG~|1Qki"><value name="sprite"><block type="variables_get" id="KHRvCiJb?:v:%bmtuLP5"><field name="VAR" id="6],sqw{8|bWlJE~%=RGw">プレイヤー</field></block></value></block></next></block></next></block></next></block></statement></block><block type="function_definition" id="eK^#T0YF.}3Vo?Q^GF]v" x="1574" y="523"><mutation name="タイルマップ初期化" functionid="bA(2ur/C:6h1A8DRHPAT"></mutation><field name="function_name">タイルマップ初期化</field><statement name="STACK"><block type="set_current_tilemap" id="K((}Z$CXy`VYl1Ae]R99"><value name="tilemap"><shadow type="tiles_tilemap_editor" id="25d33LDO-G{GM`r^xKy3"><field name="tilemap">tilemap`レベル1`</field><data>{"commentRefs":[],"fieldData":{"tilemap":"レベル1"}}</data></shadow></value><next><block type="pxt_controls_for" id="tC)4uZfJ1@VAs*yw~Fcl"><value name="VAR"><block type="variables_get_reporter" id="[!Ye5B^P5dS3~zh}f-!a" deletable="false"><field name="VAR" id="`/uqdU%)OzJ0|4nmtx,#">カウンター</field></block></value><value name="TO"><shadow type="math_whole_number" id="vdD#H1OwFuj*mLaF0lx*"><field name="NUM">49</field></shadow></value><statement name="DO"><block type="mapsettileat" id="%ll82KPv+fb:.;N.y?.@"><value name="tile"><shadow type="tileset_tile_picker" id="I$pf;#mw~sIa^hi6bPqs"><field name="tile">sprites.builtin.brick</field></shadow></value><value name="loc"><shadow type="mapgettile" id="01qnZ+yX@yILv0G~!_T+"></shadow><block type="mapgettile" id="`Ccq}wADC38fkrr+%,5W"><value name="row"><shadow type="math_number" id="b`cwn23u$|U6?U[nvu+."><field name="NUM">7</field></shadow></value><value name="col"><block type="variables_get" id="fFMflj8;g-F~ot5ggC1O"><field name="VAR" id="`/uqdU%)OzJ0|4nmtx,#">カウンター</field></block></value></block></value><next><block type="mapsetwallat" id="A-EuRvGy1;jDj|nZ=wI*"><value name="loc"><shadow type="mapgettile" id="l#0yJXR0M?B+V!Wpk)^g"></shadow><block type="mapgettile" id="7nA:Dz6r/jF-@{._FvIg"><value name="row"><shadow type="math_number" id="3K/=C7%rkNZbwxj,S~=M"><field name="NUM">7</field></shadow></value><value name="col"><block type="variables_get" id="D%=*W^3{vp[ntZ=df^I%"><field name="VAR" id="`/uqdU%)OzJ0|4nmtx,#">カウンター</field></block></value></block></value><value name="on"><shadow type="toggleOnOff" id="`7dxh)_Q]=RWSG=MV!;d"><field name="on">true</field></shadow></value></block></next></block></statement></block></next></block></statement></block><block type="function_definition" id="NUg8ceCgjr-8.G]FYM,^" x="20" y="925"><mutation name="スポーン用タイルの設置" functionid="uBQst{byJMuK9f/9.TW`"></mutation><field name="function_name">スポーン用タイルの設置</field><statement name="STACK"><block type="mapsettileat" id="N-sE9so}(5aO-ta^Hka~"><value name="tile"><shadow type="tileset_tile_picker" id="68tKWN8XMxI8Mg5-4D9v"><field name="tile">sprites.jewels.jewel3</field></shadow></value><value name="loc"><shadow type="mapgettile" id="J/@OV5zKBy[?Ya1neua$"><value name="row"><shadow type="math_number" id="rL|CEEMzh!,NE):xlQKs"><field name="NUM">6</field></shadow></value><value name="col"><shadow type="math_number" id="{zU!G!xu0s*,O+q2_$`E"><field name="NUM">11</field></shadow></value></shadow></value></block></statement></block><block type="function_definition" id="/it$uVhKc4CazQZ73|]b" x="663" y="925"><mutation name="敵スプライトのスポーン" functionid="%a#W4B#@,?%?LDB]UF|Q"><arg name="タイル座標" id="G?j{A{#y@wrLH`A8HQrG" type="tiles.Location"></arg></mutation><field name="function_name">敵スプライトのスポーン</field><value name="G?j{A{#y@wrLH`A8HQrG"><block type="argument_reporter_custom" id="EMqGmd8-Mi%6++lR4K0v" deletable="false"><mutation typename="tiles.Location"></mutation><field name="VALUE">タイル座標</field></block></value><statement name="STACK"><block type="mapsettileat" id="?nN5Trw~2uHF#3WE3TTq"><value name="tile"><shadow type="tileset_tile_picker" id="0#y,=cq[]hl[tq_Pd9ds"><field name="tile">assets.tile`transparency16`</field></shadow></value><value name="loc"><shadow type="mapgettile" id="ekT`Yrl@LOXTQcpO5amE"><value name="row"><shadow type="math_number" id="NP]lYJn`uGk%)6ArvsGv"><field name="NUM">0</field></shadow></value><value name="col"><shadow type="math_number" id="Ce{L[{SSc3W2G{#*CZhr"><field name="NUM">0</field></shadow></value></shadow><block type="argument_reporter_custom" id="S;zgVgp43[EJ`8%iDL$B"><mutation typename="tiles.Location"></mutation><field name="VALUE">タイル座標</field></block></value><next><block type="variables_set" id="7NtN,*T_G4%Q:N6+7C_2"><field name="VAR" id="V@e@2i%T(}~)L]XETY5Q">敵</field><value name="VALUE"><shadow type="math_number" id="3!k^.OQ1Qd4-_vlJ89nc"><field name="NUM">0</field></shadow><block type="spritescreate" id="dbpi?qi-vD*ES.c_PJp~"><value name="kind"><shadow type="spritekind" id="L1q68TAYB{xlYUoq`{@{"><field name="MEMBER">Enemy</field></shadow></value><value name="img"><shadow type="screen_image_picker" id="UCq#Z3rLU=k6}i:{QSD-"><field name="img">img`
+........................
+........................
+........................
+........................
+..........ffff..........
+........ff1111ff........
+.......fb111111bf.......
+.......f1111111df.......
+......fd1111111ddf......
+......fd111111dddf......
+......fd111ddddddf......
+......fd1dfbddddbf......
+......fbddfcdbbbcf......
+.......f11111bbcf.......
+.......f1b1fffff........
+.......fbfc111bf........
+........ff1b1bff........
+.........fbfbfff.f......
+..........ffffffff......
+............fffff.......
+........................
+........................
+........................
+........................
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value></block></value><next><block type="mapplaceontile" id="g+v{3O/kSN6(:Rs8G9N5"><value name="sprite"><block type="variables_get" id=")I1~W#Cqtzq0s~^d,[b!"><field name="VAR" id="V@e@2i%T(}~)L]XETY5Q">敵</field></block></value><value name="loc"><shadow type="mapgettile" id="ZDkW%{![k0?bVwyM^|2y"><value name="row"><shadow type="math_number" id="hBvq6e0Oy3*UJ43^)VYy"><field name="NUM">0</field></shadow></value><value name="col"><shadow type="math_number" id="gx]m1Q_T(p,yYLd}4VA1"><field name="NUM">0</field></shadow></value></shadow><block type="argument_reporter_custom" id="gaGFS7Nqj_}bk:;8Ou.3"><mutation typename="tiles.Location"></mutation><field name="VALUE">タイル座標</field></block></value></block></next></block></next></block></statement></block></xml>
